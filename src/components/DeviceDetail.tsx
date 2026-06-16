@@ -21,6 +21,8 @@ export default function DeviceDetail({ machine, position }: Props) {
   if (!machine || !position) return null
 
   const capacityPct = ((machine.currentOutput / machine.capacity) * 100).toFixed(1)
+  const targetPct = ((machine.currentOutput / machine.dailyTarget) * 100).toFixed(1)
+  const targetColor = Number(targetPct) >= 90 ? 'good' : Number(targetPct) >= 70 ? 'warn' : 'bad'
 
   return (
     <div
@@ -46,8 +48,18 @@ export default function DeviceDetail({ machine, position }: Props) {
         <span className="device-detail-val">{machine.capacity} 件/h</span>
       </div>
       <div className="device-detail-row">
+        <span className="device-detail-key">日产量目标</span>
+        <span className="device-detail-val">{machine.dailyTarget} 件</span>
+      </div>
+      <div className="device-detail-row">
         <span className="device-detail-key">当前产出</span>
         <span className="device-detail-val">{machine.currentOutput} 件</span>
+      </div>
+      <div className="device-detail-row">
+        <span className="device-detail-key">目标达成率</span>
+        <span className={`device-detail-val ${targetColor}`}>
+          {targetPct}%
+        </span>
       </div>
       <div className="device-detail-row">
         <span className="device-detail-key">产能利用率</span>

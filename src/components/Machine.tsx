@@ -216,6 +216,43 @@ export default function Machine({ data, statusOverride, onHover }: Props) {
         </Text>
       </Billboard>
 
+      {/* Progress bar above device */}
+      <Billboard position={[0, 2.95, 0]} follow lockX={false} lockY={false} lockZ={false}>
+        <group>
+          {/* Background bar */}
+          <mesh position={[0, 0, 0]}>
+            <planeGeometry args={[1.2, 0.12]} />
+            <meshBasicMaterial color="#1a2238" transparent opacity={0.8} />
+          </mesh>
+          {/* Progress fill */}
+          {(() => {
+            const rate = Math.min(data.currentOutput / data.dailyTarget, 1)
+            const progressColor = rate >= 0.9 ? '#4caf50' : rate >= 0.7 ? '#ffb74d' : '#ef5350'
+            const fillWidth = 1.2 * rate
+            return (
+              <>
+                <mesh position={[-(1.2 - fillWidth) / 2, 0, 0.01]}>
+                  <planeGeometry args={[fillWidth, 0.12]} />
+                  <meshBasicMaterial color={progressColor} />
+                </mesh>
+                {/* Percentage text */}
+                <Text
+                  position={[0, 0, 0.02]}
+                  fontSize={0.09}
+                  color="#ffffff"
+                  anchorX="center"
+                  anchorY="middle"
+                  outlineWidth={0.008}
+                  outlineColor="#0a0e1a"
+                >
+                  {(rate * 100).toFixed(0)}%
+                </Text>
+              </>
+            )
+          })()}
+        </group>
+      </Billboard>
+
       {/* Alarm glow for red status */}
       {isAlarm && (
         <pointLight position={[0, 1.2, 0]} color="#ef5350" intensity={3} distance={4} />

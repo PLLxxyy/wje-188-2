@@ -10,6 +10,7 @@ export interface MachineData {
   runHours: number
   capacity: number     // 件/小时
   currentOutput: number
+  dailyTarget: number  // 日产量目标
   status: Status
   alert?: string
 }
@@ -20,6 +21,7 @@ export interface OperatorData {
   operator: string
   process: string
   count: number
+  dailyTarget: number  // 日产量目标
   status: Status
   alert?: string
 }
@@ -39,6 +41,7 @@ export const machines: MachineData[] = [
     runHours: 6.5,
     capacity: 1200,
     currentOutput: 1180,
+    dailyTarget: 1200,
     status: 'green',
   },
   {
@@ -49,6 +52,7 @@ export const machines: MachineData[] = [
     runHours: 5.8,
     capacity: 320,
     currentOutput: 305,
+    dailyTarget: 320,
     status: 'green',
   },
   {
@@ -59,6 +63,7 @@ export const machines: MachineData[] = [
     runHours: 6.2,
     capacity: 480,
     currentOutput: 410,
+    dailyTarget: 480,
     status: 'yellow',
     alert: '模具温度偏高，建议检查冷却系统',
   },
@@ -70,6 +75,7 @@ export const machines: MachineData[] = [
     runHours: 4.1,
     capacity: 260,
     currentOutput: 255,
+    dailyTarget: 260,
     status: 'green',
   },
   {
@@ -80,6 +86,7 @@ export const machines: MachineData[] = [
     runHours: 3.2,
     capacity: 300,
     currentOutput: 180,
+    dailyTarget: 300,
     status: 'red',
     alert: '主轴振动异常，已触发停机保护',
   },
@@ -91,6 +98,7 @@ export const machines: MachineData[] = [
     runHours: 6.5,
     capacity: 900,
     currentOutput: 870,
+    dailyTarget: 900,
     status: 'green',
   },
   {
@@ -101,19 +109,20 @@ export const machines: MachineData[] = [
     runHours: 6.0,
     capacity: 600,
     currentOutput: 540,
+    dailyTarget: 600,
     status: 'green',
   },
 ]
 
 // ── Operators ──────────────────────────────────────────────────────────────
 export const operators: OperatorData[] = [
-  { stationId: 'm1', stationName: '上料传送带', operator: '王建国', process: '原料投放与初检', count: 1180, status: 'green' },
-  { stationId: 'm2', stationName: 'CNC加工中心-A', operator: '李志强', process: '精密切削加工', count: 305, status: 'green' },
-  { stationId: 'm3', stationName: '冲压机-01', operator: '张海波', process: '板材冲压成型', count: 410, status: 'yellow', alert: '模具温度偏高' },
-  { stationId: 'm4', stationName: '焊接机械臂-Alpha', operator: '刘明远', process: '自动焊接组装', count: 255, status: 'green' },
-  { stationId: 'm5', stationName: 'CNC加工中心-B', operator: '陈晓峰', process: '二次精加工', count: 180, status: 'red', alert: '主轴振动异常' },
-  { stationId: 'm6', stationName: '质检视觉系统', operator: '赵雪婷', process: '自动光学检测', count: 870, status: 'green' },
-  { stationId: 'm7', stationName: '成品包装机', operator: '孙国华', process: '自动封装贴标', count: 540, status: 'green' },
+  { stationId: 'm1', stationName: '上料传送带', operator: '王建国', process: '原料投放与初检', count: 1180, dailyTarget: 1200, status: 'green' },
+  { stationId: 'm2', stationName: 'CNC加工中心-A', operator: '李志强', process: '精密切削加工', count: 305, dailyTarget: 320, status: 'green' },
+  { stationId: 'm3', stationName: '冲压机-01', operator: '张海波', process: '板材冲压成型', count: 410, dailyTarget: 480, status: 'yellow', alert: '模具温度偏高' },
+  { stationId: 'm4', stationName: '焊接机械臂-Alpha', operator: '刘明远', process: '自动焊接组装', count: 255, dailyTarget: 260, status: 'green' },
+  { stationId: 'm5', stationName: 'CNC加工中心-B', operator: '陈晓峰', process: '二次精加工', count: 180, dailyTarget: 300, status: 'red', alert: '主轴振动异常' },
+  { stationId: 'm6', stationName: '质检视觉系统', operator: '赵雪婷', process: '自动光学检测', count: 870, dailyTarget: 900, status: 'green' },
+  { stationId: 'm7', stationName: '成品包装机', operator: '孙国华', process: '自动封装贴标', count: 540, dailyTarget: 600, status: 'green' },
 ]
 
 // ── Timeline Slots (past 8 hours) ─────────────────────────────────────────
